@@ -79,7 +79,7 @@ export const registryFileOf = (exe: string, args: ReadonlyArray<string> = []) =>
 }
 
 /** The `.reg` file as `reg import` reads it: UTF-16, little end first, after its byte order mark. */
-export const registryBytesOf = (text: string) => Buffer.from(`﻿${text}`, "utf16le")
+export const registryBytesOf = (text: string) => Buffer.from(`\uFEFF${text}`, "utf16le")
 
 /** The query that says which app the user picked for https links. */
 export const USER_CHOICE_QUERY = [

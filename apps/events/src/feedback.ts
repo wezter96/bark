@@ -54,7 +54,7 @@ export const jpegOf = (base64: string): Uint8Array | undefined => {
 }
 
 /** Text that cannot mention a person or a team on GitHub: a zero-width space after every `@`. */
-export const unmention = (text: string) => text.replaceAll("@", "@​")
+export const unmention = (text: string) => text.replaceAll("@", "@\u200B")
 
 /**
  * A value as one cell of a Markdown table: a `|` would end the cell and a line break the row, so the one is

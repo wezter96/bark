@@ -42,7 +42,7 @@ const HISTORY_QUERY = `
 	FROM urls
 	WHERE hidden = 0 AND last_visit_time > 0
 	ORDER BY last_visit_time DESC
-	LIMIT ${HISTORY_ROWS}`
+	LIMIT ?`
 
 const FAVICONS_QUERY = `
 	SELECT icon_mapping.page_url AS page_url, favicon_bitmaps.width AS width,
@@ -57,7 +57,7 @@ const decodeFaviconRow = Schema.decodeUnknownOption(FaviconRow)
 export const historyRowsIn = (database: DatabaseSync): ReadonlyArray<HistoryRow> =>
 	database
 		.prepare(HISTORY_QUERY)
-		.all()
+		.all(HISTORY_ROWS)
 		.flatMap((row) => Option.toArray(decodeHistoryRow(row)))
 
 /** BOUNDARY: the rows of the browser's `Favicons` for the pages at `urls`, as SQLite gives them. */
