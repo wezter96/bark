@@ -41,7 +41,7 @@ const write = async (name: string, template: string, page: Rendered, state: stri
 	if (page.model === undefined) fail(`${name} failed to render`)
 	/** Each place the page goes, and what goes there. Functions, so a `$` in it stays a `$`. */
 	const places: ReadonlyArray<readonly [string, () => string]> = [
-		["<html>", () => `<html ${page.htmlAttributes}>`],
+		['<html lang="en">', () => `<html ${page.htmlAttributes}>`],
 		["<!--head-->", () => page.head],
 		['<div id="app"></div>', () => `<div id="app">${page.html}</div>`],
 		["<!--state-->", () => state],
