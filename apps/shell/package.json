@@ -28,7 +28,7 @@
 		"effect": "catalog:effect",
 		"electron-chrome-extensions": "4.10.0",
 		"electron-chrome-web-store": "0.13.0",
-		"electron-updater": "6.6.2"
+		"electron-updater": "6.8.11"
 	},
 	"devDependencies": {
 		"@bark/mod-ui": "workspace:*",
